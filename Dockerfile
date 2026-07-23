@@ -14,6 +14,10 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
+# The application only needs to read its jar and write logs to stdout.
+RUN useradd --system --create-home --uid 10001 appuser
+USER appuser
+
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
